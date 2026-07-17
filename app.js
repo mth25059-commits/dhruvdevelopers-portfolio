@@ -70,7 +70,7 @@ contactForm?.addEventListener('submit',async e=>{
  button.disabled=true;status.classList.remove('error');status.textContent='SENDING…';
  const payload=Object.fromEntries(new FormData(contactForm));
  try{const response=await fetch('/api/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});const data=await response.json();if(!response.ok)throw new Error(data.error||'Unable to send');status.textContent='MESSAGE SENT — I’LL REPLY SOON.';contactForm.reset()}
- catch(error){status.classList.add('error');status.innerHTML='TELEGRAM IS AVAILABLE AFTER DEPLOYMENT — <a href="mailto:dxruxx@gmail.com">SEND EMAIL INSTEAD</a>.'}
+ catch(error){console.error('Contact submission failed:',error);status.classList.add('error');status.innerHTML='MESSAGE COULD NOT BE SENT — <a href="mailto:dxruxx@gmail.com">SEND EMAIL INSTEAD</a>.'}
  finally{button.disabled=false}
 });
 
